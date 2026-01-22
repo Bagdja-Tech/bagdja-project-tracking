@@ -1,0 +1,127 @@
+<div class="admin-content-page">
+  <div class="admin-container">
+    <!-- Header -->
+    <div class="admin-header">
+      <div>
+        <h1 class="admin-title">{{ 'ADMIN.TITLE' | translate }}</h1>
+        <p class="admin-subtitle">{{ 'ADMIN.SUBTITLE' | translate }}</p>
+      </div>
+      <div class="admin-badge">
+        <span class="badge-icon">👤</span>
+        <span class="badge-text">{{ 'ADMIN.ADMIN_DEMO' | translate }}</span>
+      </div>
+    </div>
+
+    <!-- Demo Notice -->
+    <div class="demo-notice">
+      <span class="notice-icon">ℹ️</span>
+      <p class="notice-text">{{ 'ADMIN.DEMO_NOTICE' | translate }}</p>
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="success-message">
+      <span class="success-icon">✅</span>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      <span class="error-icon">⚠️</span>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Content Form -->
+    <form class="content-form" (ngSubmit)="saveContent()">
+      <!-- About Us Section -->
+      <div class="content-section">
+        <h2 class="section-title">{{ 'ADMIN.ABOUT_US' | translate }}</h2>
+        
+        <div class="language-inputs">
+          <!-- English Input -->
+          <div class="input-group">
+            <label for="about-en" class="input-label">
+              <span class="lang-flag">🇺🇸</span>
+              {{ 'ADMIN.ENGLISH' | translate }}
+            </label>
+            <textarea
+              id="about-en"
+              class="content-textarea"
+              [(ngModel)]="content.about.en"
+              name="aboutEn"
+              rows="6"
+              [placeholder]="'ADMIN.ABOUT_US_PLACEHOLDER_EN' | translate">
+            </textarea>
+          </div>
+
+          <!-- Arabic Input -->
+          <div class="input-group">
+            <label for="about-ar" class="input-label">
+              <span class="lang-flag">🇸🇦</span>
+              {{ 'ADMIN.ARABIC' | translate }}
+            </label>
+            <textarea
+              id="about-ar"
+              class="content-textarea"
+              [(ngModel)]="content.about.ar"
+              name="aboutAr"
+              rows="6"
+              [placeholder]="'ADMIN.ABOUT_US_PLACEHOLDER_AR' | translate"
+              dir="rtl">
+            </textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Section -->
+      <div class="content-section">
+        <h2 class="section-title">{{ 'ADMIN.SERVICES' | translate }}</h2>
+        
+        <div class="language-inputs">
+          <!-- English Input -->
+          <div class="input-group">
+            <label for="services-en" class="input-label">
+              <span class="lang-flag">🇺🇸</span>
+              {{ 'ADMIN.ENGLISH' | translate }}
+            </label>
+            <textarea
+              id="services-en"
+              class="content-textarea"
+              [(ngModel)]="content.services.en"
+              name="servicesEn"
+              rows="6"
+              [placeholder]="'ADMIN.SERVICES_PLACEHOLDER_EN' | translate">
+            </textarea>
+          </div>
+
+          <!-- Arabic Input -->
+          <div class="input-group">
+            <label for="services-ar" class="input-label">
+              <span class="lang-flag">🇸🇦</span>
+              {{ 'ADMIN.ARABIC' | translate }}
+            </label>
+            <textarea
+              id="services-ar"
+              class="content-textarea"
+              [(ngModel)]="content.services.ar"
+              name="servicesAr"
+              rows="6"
+              [placeholder]="'ADMIN.SERVICES_PLACEHOLDER_AR' | translate"
+              dir="rtl">
+            </textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="resetToDefaults()">
+          {{ 'ADMIN.RESET_DEFAULTS' | translate }}
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+          <span *ngIf="!isLoading">{{ 'ADMIN.SAVE_CONTENT' | translate }}</span>
+          <span *ngIf="isLoading">{{ 'ADMIN.SAVING' | translate }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+<div class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1 class="auth-title">{{ 'AUTH.LOGIN_TITLE' | translate }}</h1>
+        <p class="auth-subtitle">{{ 'AUTH.LOGIN_SUBTITLE' | translate }}</p>
+      </div>
+
+      <form class="auth-form" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+        <!-- Email Input -->
+        <div class="form-group">
+          <label for="email" class="form-label">{{ 'AUTH.EMAIL' | translate }}</label>
+          <input
+            type="email"
+            id="email"
+            class="form-input"
+            [(ngModel)]="email"
+            [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate"
+            name="email"
+            required
+            autocomplete="email">
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label for="password" class="form-label">{{ 'AUTH.PASSWORD' | translate }}</label>
+          <input
+            type="password"
+            id="password"
+            class="form-input"
+            [(ngModel)]="password"
+            [placeholder]="'AUTH.PASSWORD_PLACEHOLDER' | translate"
+            name="password"
+            required
+            autocomplete="current-password">
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="error">
+          <span class="error-icon">⚠️</span>
+          <span>{{ error }}</span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-login" [disabled]="isLoading">
+          {{ 'AUTH.LOGIN_BUTTON' | translate }}
+        </button>
+      </form>
+
+      <!-- Loading State -->
+      <div class="loading-state" *ngIf="isLoading">
+        <div class="spinner"></div>
+        <p>{{ 'AUTH.LOGGING_IN' | translate }}</p>
+      </div>
+
+      <!-- Demo Credentials Info -->
+      <div class="demo-info">
+        <p class="demo-title">{{ 'AUTH.DEMO_CREDENTIALS' | translate }}</p>
+        <div class="demo-credentials">
+          <div class="demo-item">
+            <strong>user&#64;bagdja.com</strong> / password123
+          </div>
+          <div class="demo-item">
+            <strong>admin&#64;bagdja.com</strong> / admin123
+          </div>
+          <div class="demo-item">
+            <strong>demo&#64;bagdja.com</strong> / demo123
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Text -->
+      <div class="info-text">
+        <p>{{ 'AUTH.DEMO_STORAGE_INFO' | translate }}</p>
+      </div>
+
+      <!-- Register Link -->
+      <div class="auth-footer">
+        <p class="footer-text">
+          {{ 'AUTH.NO_ACCOUNT' | translate }}
+          <a routerLink="/register" class="register-link">{{ 'AUTH.REGISTER_HERE' | translate }}</a>
+        </p>
+        <a routerLink="/" class="back-link">{{ 'AUTH.BACK_HOME' | translate }}</a>
+      </div>
+    </div>
+  </div>
+</div>

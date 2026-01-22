@@ -1,0 +1,20 @@
+<div class="services-page">
+  <div class="page-container">
+    <div class="page-header">
+      <h1 class="page-title">{{ 'SERVICES.TITLE' | translate }}</h1>
+    </div>
+
+    <div class="page-content" [dir]="isRTL() ? 'rtl' : 'ltr'">
+      <div class="content-text" *ngIf="!isLoading">
+        <p *ngFor="let paragraph of content.split('\n')" class="content-paragraph">
+          {{ paragraph }}
+        </p>
+      </div>
+
+      <div *ngIf="isLoading" class="loading-state">
+        <div class="spinner"></div>
+        <p>{{ 'SERVICES.LOADING' | translate }}</p>
+      </div>
+    </div>
+  </div>
+</div>

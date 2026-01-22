@@ -5,12 +5,14 @@
       <div class="footer-section">
         <h3 class="footer-title">{{ 'FOOTER.ABOUT_US' | translate }}</h3>
         <p class="footer-text">{{ 'FOOTER.ABOUT_DESCRIPTION' | translate }}</p>
+        <a routerLink="/about" class="footer-link footer-read-more">{{ 'FOOTER.READ_MORE' | translate }}</a>
       </div>
 
       <!-- Services Section -->
       <div class="footer-section">
         <h3 class="footer-title">{{ 'FOOTER.SERVICES' | translate }}</h3>
         <ul class="footer-links">
+          <li><a routerLink="/services" class="footer-link">{{ 'FOOTER.VIEW_SERVICES' | translate }}</a></li>
           <li><a href="#" class="footer-link">{{ 'FOOTER.SHIPMENT_TRACKING' | translate }}</a></li>
           <li><a href="#" class="footer-link">{{ 'FOOTER.EXPRESS_DELIVERY' | translate }}</a></li>
           <li><a href="#" class="footer-link">{{ 'FOOTER.INTERNATIONAL' | translate }}</a></li>
@@ -24,7 +26,7 @@
         <ul class="footer-contact">
           <li class="contact-item">
             <span class="contact-label">{{ 'FOOTER.EMAIL' | translate }}:</span>
-            <a href="mailto:info@bagdja.com" class="footer-link">info@bagdja.com</a>
+            <a href="mailto:info&#64;bagdja.com" class="footer-link">info&#64;bagdja.com</a>
           </li>
           <li class="contact-item">
             <span class="contact-label">{{ 'FOOTER.PHONE' | translate }}:</span>

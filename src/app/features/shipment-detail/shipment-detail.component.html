@@ -1,0 +1,154 @@
+<div class="shipment-detail-page">
+  <div class="detail-container">
+    <!-- Back Button -->
+    <div class="back-section">
+      <a routerLink="/dashboard" class="back-link">
+        ← {{ 'DETAIL.BACK_TO_DASHBOARD' | translate }}
+      </a>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner"></div>
+      <p>{{ 'DETAIL.LOADING' | translate }}</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !isLoading" class="error-state">
+      <div class="error-icon">⚠️</div>
+      <h3 class="error-title">{{ 'DETAIL.ERROR_TITLE' | translate }}</h3>
+      <p class="error-message">{{ error }}</p>
+    </div>
+
+    <!-- Shipment Detail -->
+    <div *ngIf="shipment && !isLoading && !error" class="detail-content">
+      <!-- Header -->
+      <div class="detail-header">
+        <div>
+          <h1 class="detail-title">{{ 'DETAIL.TITLE' | translate }}</h1>
+          <div class="awb-section">
+            <span class="awb-label">{{ 'DETAIL.AWB_NUMBER' | translate }}</span>
+            <span class="awb-value">{{ shipment.awb }}</span>
+          </div>
+        </div>
+        <span [class]="getStatusClass(shipment.status)" class="status-badge">
+          {{ shipment.status }}
+        </span>
+      </div>
+
+      <!-- Shipment Info Grid -->
+      <div class="info-grid">
+        <!-- Sender Information -->
+        <div class="info-card">
+          <h3 class="card-title">{{ 'DETAIL.SENDER' | translate }}</h3>
+          <div class="card-content">
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.NAME' | translate }}</span>
+              <span class="info-value">{{ shipment.sender.name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.ADDRESS' | translate }}</span>
+              <span class="info-value">{{ shipment.sender.address }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.CITY' | translate }}</span>
+              <span class="info-value">{{ shipment.sender.city }}, {{ shipment.sender.country }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.PHONE' | translate }}</span>
+              <span class="info-value">{{ shipment.sender.phone }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Receiver Information -->
+        <div class="info-card">
+          <h3 class="card-title">{{ 'DETAIL.RECEIVER' | translate }}</h3>
+          <div class="card-content">
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.NAME' | translate }}</span>
+              <span class="info-value">{{ shipment.receiver.name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.ADDRESS' | translate }}</span>
+              <span class="info-value">{{ shipment.receiver.address }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.CITY' | translate }}</span>
+              <span class="info-value">{{ shipment.receiver.city }}, {{ shipment.receiver.country }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.PHONE' | translate }}</span>
+              <span class="info-value">{{ shipment.receiver.phone }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipment Details -->
+        <div class="info-card">
+          <h3 class="card-title">{{ 'DETAIL.SHIPMENT_INFO' | translate }}</h3>
+          <div class="card-content">
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.WEIGHT' | translate }}</span>
+              <span class="info-value">{{ shipment.shipmentInfo.weight }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.DIMENSIONS' | translate }}</span>
+              <span class="info-value">{{ shipment.shipmentInfo.dimensions }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.PACKAGE_TYPE' | translate }}</span>
+              <span class="info-value">{{ shipment.shipmentInfo.packageType }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.DECLARED_VALUE' | translate }}</span>
+              <span class="info-value">{{ shipment.shipmentInfo.declaredValue }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Info -->
+        <div class="info-card">
+          <h3 class="card-title">{{ 'DETAIL.DELIVERY_INFO' | translate }}</h3>
+          <div class="card-content">
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.ESTIMATED_DELIVERY' | translate }}</span>
+              <span class="info-value">{{ shipment.estimatedDelivery }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.CURRENT_CITY' | translate }}</span>
+              <span class="info-value">{{ shipment.currentCity }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">{{ 'DETAIL.LAST_UPDATED' | translate }}</span>
+              <span class="info-value">{{ shipment.lastUpdated }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-section">
+        <h2 class="section-title">{{ 'DETAIL.TIMELINE' | translate }}</h2>
+        <div class="timeline">
+          <div 
+            *ngFor="let event of shipment.timeline; let i = index" 
+            class="timeline-item"
+            [class.active]="i === shipment.timeline.length - 1">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <span class="timeline-status">{{ event.status }}</span>
+                <span class="timeline-date">{{ event.date }} {{ event.time }}</span>
+              </div>
+              <div class="timeline-city">{{ event.city }}</div>
+              <div class="timeline-description" *ngIf="event.description">
+                {{ event.description }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

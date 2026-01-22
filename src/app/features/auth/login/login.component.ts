@@ -1,61 +1,71 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule, ActivatedRoute } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslateModule],
-  template: `
-    <div class="auth-page">
-      <div class="auth-container">
-        <h1>{{ 'AUTH.LOGIN_TITLE' | translate }}</h1>
-        <p class="auth-subtitle">{{ 'AUTH.LOGIN_SUBTITLE' | translate }}</p>
-        <div class="auth-placeholder">
-          <p>{{ 'AUTH.COMING_SOON' | translate }}</p>
-          <a routerLink="/" class="back-link">{{ 'AUTH.BACK_HOME' | translate }}</a>
-        </div>
-      </div>
-    </div>
-  `,
-  styles: [`
-    .auth-page {
-      min-height: calc(100vh - 200px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-    .auth-container {
-      max-width: 500px;
-      width: 100%;
-      text-align: center;
-    }
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      color: #2c3e50;
-    }
-    .auth-subtitle {
-      color: #6c757d;
-      margin-bottom: 2rem;
-    }
-    .auth-placeholder {
-      background: #f8f9fa;
-      padding: 3rem;
-      border-radius: 8px;
-      border: 1px solid #dee2e6;
-    }
-    .back-link {
-      display: inline-block;
-      margin-top: 1rem;
-      color: #3498db;
-      text-decoration: none;
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  `]
+  imports: [CommonModule, RouterModule, FormsModule, TranslateModule],
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss']
 })
-export class LoginComponent {}
+export class LoginComponent implements OnInit {
+  email: string = '';
+  password: string = '';
+  isLoading: boolean = false;
+  error: string | null = null;
+  returnUrl: string = '/dashboard';
+
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {}
+
+  ngOnInit(): void {
+    // Get return URL from route parameters or default to '/dashboard'
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard';
+    
+    // If already authenticated, redirect to dashboard
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate([this.returnUrl]);
+    }
+  }
+
+  /**
+   * Handle login form submission
+   */
+  onSubmit(): void {
+    if (!this.email.trim() || !this.password.trim()) {
+      this.error = 'Please enter both email and password';
+      return;
+    }
+
+    this.isLoading = true;
+    this.error = null;
+
+    this.authService.login({
+      email: this.email.trim(),
+      password: this.password
+    }).subscribe({
+      next: (response) => {
+        this.isLoading = false;
+        if (response.success && response.user) {
+          // Login successful, redirect to dashboard
+          this.router.navigate([this.returnUrl]);
+        } else {
+          // Login failed
+          this.error = response.message || 'Login failed. Please try again.';
+        }
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.error = 'An error occurred during login. Please try again.';
+        console.error('Login error:', err);
+      }
+    });
+  }
+}
