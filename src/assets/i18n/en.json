@@ -1,0 +1,47 @@
+{
+  "HEADER": {
+    "LOGO": "Bagdja Tracking",
+    "SWITCH_LANGUAGE": "Switch Language",
+    "LOGIN": "Login",
+    "REGISTER": "Register"
+  },
+  "FOOTER": {
+    "ABOUT_US": "About Us",
+    "ABOUT_DESCRIPTION": "Bagdja is a leading logistics and shipment tracking platform, providing reliable and efficient delivery services worldwide.",
+    "SERVICES": "Services",
+    "SHIPMENT_TRACKING": "Shipment Tracking",
+    "EXPRESS_DELIVERY": "Express Delivery",
+    "INTERNATIONAL": "International Shipping",
+    "WAREHOUSING": "Warehousing",
+    "CONTACT": "Contact",
+    "EMAIL": "Email",
+    "PHONE": "Phone",
+    "COMPANY_NAME": "Bagdja",
+    "ALL_RIGHTS_RESERVED": "All rights reserved"
+  },
+  "HOME": {
+    "HERO_TITLE": "Track Your Shipment",
+    "HERO_SUBTITLE": "Enter your AWB (Air Waybill) number to track your shipment in real-time",
+    "AWB_LABEL": "AWB Number",
+    "AWB_PLACEHOLDER": "Enter AWB number (e.g., AWB123456789)",
+    "TRACK_BUTTON": "Track Shipment",
+    "NEW_SEARCH": "New Search"
+  },
+  "TRACKING": {
+    "LOADING": "Tracking your shipment...",
+    "ERROR_TITLE": "Tracking Error",
+    "RESULT_TITLE": "Tracking Information",
+    "AWB_NUMBER": "AWB Number",
+    "STATUS": "Status",
+    "CURRENT_CITY": "Current City",
+    "LAST_UPDATED": "Last Updated"
+  },
+  "AUTH": {
+    "LOGIN_TITLE": "Login",
+    "LOGIN_SUBTITLE": "Sign in to your account",
+    "REGISTER_TITLE": "Register",
+    "REGISTER_SUBTITLE": "Create a new account",
+    "COMING_SOON": "This feature is coming soon. This is a UI placeholder.",
+    "BACK_HOME": "Back to Home"
+  }
+}

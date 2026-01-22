@@ -1,0 +1,47 @@
+{
+  "HEADER": {
+    "LOGO": "باجدجا للتتبع",
+    "SWITCH_LANGUAGE": "تغيير اللغة",
+    "LOGIN": "تسجيل الدخول",
+    "REGISTER": "التسجيل"
+  },
+  "FOOTER": {
+    "ABOUT_US": "من نحن",
+    "ABOUT_DESCRIPTION": "باجدجا هي منصة رائدة في مجال الخدمات اللوجستية وتتبع الشحنات، توفر خدمات توصيل موثوقة وفعالة في جميع أنحاء العالم.",
+    "SERVICES": "الخدمات",
+    "SHIPMENT_TRACKING": "تتبع الشحنات",
+    "EXPRESS_DELIVERY": "التوصيل السريع",
+    "INTERNATIONAL": "الشحن الدولي",
+    "WAREHOUSING": "التخزين",
+    "CONTACT": "اتصل بنا",
+    "EMAIL": "البريد الإلكتروني",
+    "PHONE": "الهاتف",
+    "COMPANY_NAME": "باجدجا",
+    "ALL_RIGHTS_RESERVED": "جميع الحقوق محفوظة"
+  },
+  "HOME": {
+    "HERO_TITLE": "تتبع شحنتك",
+    "HERO_SUBTITLE": "أدخل رقم AWB (إذن الشحن الجوي) لتتبع شحنتك في الوقت الفعلي",
+    "AWB_LABEL": "رقم AWB",
+    "AWB_PLACEHOLDER": "أدخل رقم AWB (مثال: AWB123456789)",
+    "TRACK_BUTTON": "تتبع الشحنة",
+    "NEW_SEARCH": "بحث جديد"
+  },
+  "TRACKING": {
+    "LOADING": "جاري تتبع شحنتك...",
+    "ERROR_TITLE": "خطأ في التتبع",
+    "RESULT_TITLE": "معلومات التتبع",
+    "AWB_NUMBER": "رقم AWB",
+    "STATUS": "الحالة",
+    "CURRENT_CITY": "المدينة الحالية",
+    "LAST_UPDATED": "آخر تحديث"
+  },
+  "AUTH": {
+    "LOGIN_TITLE": "تسجيل الدخول",
+    "LOGIN_SUBTITLE": "قم بتسجيل الدخول إلى حسابك",
+    "REGISTER_TITLE": "التسجيل",
+    "REGISTER_SUBTITLE": "إنشاء حساب جديد",
+    "COMING_SOON": "هذه الميزة قادمة قريباً. هذا عنصر واجهة مستخدم مؤقت.",
+    "BACK_HOME": "العودة إلى الصفحة الرئيسية"
+  }
+}

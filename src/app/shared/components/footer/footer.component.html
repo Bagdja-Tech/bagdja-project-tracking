@@ -1,0 +1,43 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <!-- About Us Section -->
+      <div class="footer-section">
+        <h3 class="footer-title">{{ 'FOOTER.ABOUT_US' | translate }}</h3>
+        <p class="footer-text">{{ 'FOOTER.ABOUT_DESCRIPTION' | translate }}</p>
+      </div>
+
+      <!-- Services Section -->
+      <div class="footer-section">
+        <h3 class="footer-title">{{ 'FOOTER.SERVICES' | translate }}</h3>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">{{ 'FOOTER.SHIPMENT_TRACKING' | translate }}</a></li>
+          <li><a href="#" class="footer-link">{{ 'FOOTER.EXPRESS_DELIVERY' | translate }}</a></li>
+          <li><a href="#" class="footer-link">{{ 'FOOTER.INTERNATIONAL' | translate }}</a></li>
+          <li><a href="#" class="footer-link">{{ 'FOOTER.WAREHOUSING' | translate }}</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="footer-section">
+        <h3 class="footer-title">{{ 'FOOTER.CONTACT' | translate }}</h3>
+        <ul class="footer-contact">
+          <li class="contact-item">
+            <span class="contact-label">{{ 'FOOTER.EMAIL' | translate }}:</span>
+            <a href="mailto:info@bagdja.com" class="footer-link">info@bagdja.com</a>
+          </li>
+          <li class="contact-item">
+            <span class="contact-label">{{ 'FOOTER.PHONE' | translate }}:</span>
+            <a href="tel:+1234567890" class="footer-link">+1 234 567 890</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">
+        &copy; {{ currentYear }} {{ 'FOOTER.COMPANY_NAME' | translate }}. {{ 'FOOTER.ALL_RIGHTS_RESERVED' | translate }}
+      </p>
+    </div>
+  </div>
+</footer>

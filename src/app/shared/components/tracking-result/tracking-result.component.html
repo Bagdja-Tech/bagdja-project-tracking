@@ -1,0 +1,56 @@
+<div class="tracking-result" *ngIf="trackingData || isLoading || error">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p class="loading-text">{{ 'TRACKING.LOADING' | translate }}</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <h3 class="error-title">{{ 'TRACKING.ERROR_TITLE' | translate }}</h3>
+    <p class="error-message">{{ error }}</p>
+  </div>
+
+  <!-- Success State -->
+  <div *ngIf="trackingData && !isLoading && !error" class="result-content">
+    <div class="result-header">
+      <h2 class="result-title">{{ 'TRACKING.RESULT_TITLE' | translate }}</h2>
+      <div class="awb-number">
+        <span class="awb-label">{{ 'TRACKING.AWB_NUMBER' | translate }}:</span>
+        <span class="awb-value">{{ trackingData.awb }}</span>
+      </div>
+    </div>
+
+    <div class="result-details">
+      <!-- Status Card -->
+      <div class="detail-card">
+        <div class="detail-icon">📦</div>
+        <div class="detail-content">
+          <span class="detail-label">{{ 'TRACKING.STATUS' | translate }}</span>
+          <span [class]="getStatusClass(trackingData.status)" class="status-badge">
+            {{ trackingData.status }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Current City Card -->
+      <div class="detail-card">
+        <div class="detail-icon">📍</div>
+        <div class="detail-content">
+          <span class="detail-label">{{ 'TRACKING.CURRENT_CITY' | translate }}</span>
+          <span class="detail-value">{{ trackingData.currentCity }}</span>
+        </div>
+      </div>
+
+      <!-- Last Updated Card -->
+      <div class="detail-card">
+        <div class="detail-icon">🕐</div>
+        <div class="detail-content">
+          <span class="detail-label">{{ 'TRACKING.LAST_UPDATED' | translate }}</span>
+          <span class="detail-value">{{ trackingData.lastUpdated }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="home-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">{{ 'HOME.HERO_TITLE' | translate }}</h1>
+        <p class="hero-subtitle">{{ 'HOME.HERO_SUBTITLE' | translate }}</p>
+
+        <!-- Tracking Form -->
+        <form class="tracking-form" (ngSubmit)="onTrackShipment()" *ngIf="!hasSearched">
+          <div class="form-group">
+            <label for="awb-input" class="form-label">{{ 'HOME.AWB_LABEL' | translate }}</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="awb-input"
+                class="form-input"
+                [(ngModel)]="awbInput"
+                [placeholder]="'HOME.AWB_PLACEHOLDER' | translate"
+                name="awb"
+                required
+                autocomplete="off">
+            </div>
+          </div>
+          <button type="submit" class="btn-track" [disabled]="isLoading">
+            {{ 'HOME.TRACK_BUTTON' | translate }}
+          </button>
+        </form>
+
+        <!-- Reset Button (shown after search) -->
+        <button
+          *ngIf="hasSearched"
+          type="button"
+          class="btn-reset"
+          (click)="resetSearch()">
+          {{ 'HOME.NEW_SEARCH' | translate }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracking Result Section -->
+  <section class="result-section" *ngIf="hasSearched">
+    <div class="result-container">
+      <app-tracking-result
+        [trackingData]="trackingResult"
+        [isLoading]="isLoading"
+        [error]="error">
+      </app-tracking-result>
+    </div>
+  </section>
+</div>
